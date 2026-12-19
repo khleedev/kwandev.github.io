@@ -1,0 +1,76 @@
+<svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard', -apple-system, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/>
+    </marker>
+    <!-- Upright portrait photo scene centered at (0, 0): width 60 (-30..30), height 110 (-55..55) -->
+    <clipPath id="photoClip">
+      <rect x="-30" y="-55" width="60" height="110" rx="5"/>
+    </clipPath>
+    <g id="photoScene">
+      <g clip-path="url(#photoClip)">
+        <rect x="-30" y="-55" width="60" height="110" fill="#dbeafe"/>
+        <circle cx="-12" cy="-33" r="8" fill="#fbbf24"/>
+        <path d="M-30 55 L-30 22 L-10 4 L6 20 L18 8 L30 24 L30 55 Z" fill="#60a5fa"/>
+        <path d="M-30 55 L-30 34 L-4 18 L14 34 L30 22 L30 55 Z" fill="#3b82f6"/>
+      </g>
+      <rect x="-30" y="-55" width="60" height="110" rx="5" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <text x="410" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">같은 JPEG 파일이 브라우저와 sharp에서 다르게 보이는 이유</text>
+
+  <!-- Left card: Original JPEG -->
+  <rect x="20" y="95" width="210" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="125" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">원본 JPEG 파일</text>
+
+  <!-- Sideways stored landscape pixels (rotate -90 so +90 CW makes it upright) -->
+  <g transform="translate(125, 178) scale(1.15) rotate(-90)">
+    <use href="#photoScene"/>
+  </g>
+  <text x="125" y="236" text-anchor="middle" font-size="11.5" fill="#475569">저장된 픽셀: 가로 800×400</text>
+
+  <rect x="40" y="248" width="170" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="125" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">EXIF Orientation = 6</text>
+  <text x="125" y="298" text-anchor="middle" font-size="11" fill="#64748b">"시계 방향 90° 회전해서 표시"</text>
+
+  <!-- Branch arrows from Left to Middle -->
+  <path d="M230 180 C262 180, 262 130, 289 130" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M230 240 C262 240, 262 290, 289 290" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- ============ TOP ROW: Browser <img> ============ -->
+  <rect x="295" y="72" width="225" height="116" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="407" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">브라우저 &lt;img&gt;</text>
+  <text x="407" y="124" text-anchor="middle" font-size="12" fill="#334155">EXIF 태그를 읽고 90° 회전</text>
+  <rect x="305" y="138" width="204" height="26" rx="5" fill="#ecfdf5"/>
+  <text x="407" y="155" text-anchor="middle" font-size="10" font-family="'Geist Mono', monospace" fill="#065f46">image-orientation: from-image</text>
+
+  <line x1="520" y1="130" x2="572" y2="130" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <rect x="580" y="62" width="220" height="136" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+  <g transform="translate(636, 130) scale(0.85)">
+    <use href="#photoScene"/>
+  </g>
+  <text x="680" y="112" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">원본 화면</text>
+  <text x="680" y="134" text-anchor="start" font-size="11.5" fill="#475569">세로로 회전해 그림</text>
+  <text x="680" y="160" text-anchor="start" font-size="12.5" font-weight="700" fill="#059669">똑바로 표시 ✓</text>
+
+  <!-- ============ BOTTOM ROW: sharp default resize ============ -->
+  <rect x="295" y="232" width="225" height="116" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+  <text x="407" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">sharp 기본 리사이즈</text>
+  <text x="407" y="284" text-anchor="middle" font-size="12" fill="#334155">태그 제거, 픽셀은 그대로 축소</text>
+  <rect x="313" y="298" width="188" height="26" rx="5" fill="#fef2f2"/>
+  <text x="407" y="315" text-anchor="middle" font-size="10.5" font-family="'Geist Mono', monospace" fill="#991b1b">resize(200, null).jpeg()</text>
+
+  <line x1="520" y1="290" x2="572" y2="290" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <rect x="580" y="222" width="220" height="136" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+  <g transform="translate(690, 266) scale(0.82) rotate(-90)">
+    <use href="#photoScene"/>
+  </g>
+  <text x="690" y="315" text-anchor="middle" font-size="11" fill="#64748b">Orientation 태그 없음 (200×100)</text>
+  <text x="690" y="339" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">누운 채로 표시 ✗</text>
+</svg>
